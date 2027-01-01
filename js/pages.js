@@ -4,7 +4,9 @@ var D=CONTENT,$=function(s){return document.getElementById(s)},view=$('view');
 var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var on=function(a){return(a||[]).filter(function(x){return x&&x.public!==false})},enc=encodeURIComponent;
 var link=function(u){return /^(https?:\/\/|\.{0,2}\/|[\w-]+\.html)/i.test(u||'')?u:''};
-var per=on(D.personas),box=on(D.prompts).filter(function(t){return t.prompt}),pic=on(D.gallery).filter(function(g){return g.src}),gift=on(D.gifts).filter(function(g){return g.src}),kind='전체',tag='전체';
+var per,box,pic,gift,kind='전체',tag='전체';
+function syncLists(){per=on(D.personas).reverse();box=on(D.prompts).filter(function(t){return t.prompt});pic=on(D.gallery).filter(function(g){return g.src});gift=on(D.gifts).filter(function(g){return g.src})}
+syncLists();
 var empty=function(i){return '<div class="empty">'+icon(i)+'<p>아직 건져 올린 것이 없습니다.</p></div>'},up='<a class="up" href="#" data-top>↑ 수면으로 올라가기</a>';
 var img=function(s,a,x){return '<img loading="lazy" decoding="async" src="'+E(s)+'" alt="'+E(a||'')+'"'+(x||'')+'>'};
 document.title=D.site.name;$('foot').innerHTML=D.site.footer?'<span>'+E(D.site.footer)+'</span>':'';$('winHome').innerHTML=icon('x');$('goHome').innerHTML='<i>'+bubbleSvg()+icon('home','in')+'</i><span>홈</span>';
@@ -18,7 +20,7 @@ function code(x,terms,key){return '<div class="code" tabindex="0" aria-label="�
 var V={
 home:function(){var w=D.site.welcome||[];return '<div class="hello"><h1>'+E(D.site.line)+'</h1>'+(w.length?'<p class="wel">'+E(w[Math.random()*w.length|0])+'</p>':'')+'</div><div class="now px"><div><b>지금 무너는</b><span id="now"></span></div><div class="play"><button class="btn sub" type="button" id="feed">'+icon('shrimp')+'<span>밥 주기</span></button><button class="btn sub" type="button" id="ride">'+icon('bub')+'<span>방울 타기</span></button><button class="btn sub" type="button" id="dress">'+icon('bow')+'<span>꾸미기</span></button></div></div><p class="tip">무너를 들어 올리거나 문질러 보세요.</p>'},
 log:function(){return T('무너 관찰일지')+Log.boxes(D.log.html||Log.from(D.log))},
-book:function(id){var k=per.findIndex(function(p){return p.id===id}),no=function(i){return 'No.'+('00'+(i+1)).slice(-3)};
+book:function(id){var k=per.findIndex(function(p){return p.id===id}),no=function(i){return 'No.'+String(i+1).padStart(3,'0')};
  if(k<0){if(!per.length&&!box.length)return T('페소 도감')+empty('shell');var K=['전체'].concat(per.length?['페소']:[],uniq(box.map(function(t){return t.kind})));if(K.indexOf(kind)<0)kind='전체';var a=kind==='전체'||kind==='페소',b=box.filter(function(t){return kind==='전체'||t.kind===kind});
   return T('페소 도감')+chips(K,kind,'kind')+(a&&per.length?'<div class="shells">'+per.map(function(p,i){return '<a class="shell" href="#book/'+enc(p.id)+'">'+(p.image?img(p.image):'')+'<div><small>'+no(i)+'</small><b>'+E(p.name)+'</b>'+E(p.line)+'</div></a>'}).join('')+'</div>':'')+(b.length&&kind!=='페소'?(a&&per.length?'<h2 class="subh">같이 쓰는 프롬프트</h2>':'')+b.map(card).join(''):'')}
  var p=per[k],n=per.length,go=function(d){return '#book/'+enc(per[(k+d+n)%n].id)},sec=function(t,x){return x?'<h3>'+t+'</h3><div class="tx">'+E(x)+'</div>':''};
@@ -54,5 +56,6 @@ L.addEventListener('close',function(){document.documentElement.style.overflow=''
 L.addEventListener('click',function(e){if(e.target.closest('.pv'))mv(-1);else if(e.target.closest('.nx'))mv(1);else if(e.target.closest('.cl')||!e.target.closest('img,figcaption'))L.close()});
 L.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});
 var sx=null,sy;L.addEventListener('touchstart',function(e){sx=e.touches.length===1?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});L.addEventListener('touchend',function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-sy)*1.4)mv(dx<0?1:-1)});
-window.PAGE=function(){return cur};addEventListener('DOMContentLoaded',function(){render(true)});
+document.addEventListener('muneo-data',function(){syncLists();if(cur)render(true)});
+window.PAGE=function(){return cur};addEventListener('DOMContentLoaded',function(){render(true);window.refreshMuneoData&&window.refreshMuneoData()});
 })();
