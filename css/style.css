@@ -136,21 +136,13 @@ h1,h2,h3,.btn,.menu,.tab,.p{font-family:P,B,sans-serif;font-weight:700;line-heig
  .menu{--in:calc(50% + var(--u)*30);--out:calc(50% + var(--u)*30 + 126px);--low:84px}
  .home .bed{height:56px}.gohome{right:max(8px,calc(50vw - 540px));bottom:98px}.foot{padding-bottom:70px}}
 @media(hover:hover) and (pointer:fine){.seized,.seized *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28'%3E%3Cpath d='M3 2v20l5-5 4 9 4-2-4-8h7z' fill='%23fff' fill-opacity='.3' stroke='%23365C70' stroke-width='1.5' stroke-dasharray='2 2'/%3E%3C/svg%3E") 3 2,auto!important}}
-/* PC: 홈과 민트도 메뉴와 같은 픽셀 물방울 안에 */
-.next .ball{display:none}
-@media(min-width:760px) and (hover:hover) and (pointer:fine){
- .gohome,.next{right:max(16px,calc(50vw - 570px));width:88px;height:88px;border:0;background:none;box-shadow:none;filter:drop-shadow(0 3px 2px rgba(12,32,54,.35));font-size:14px;animation:float 5.4s ease-in-out infinite}
- .gohome{bottom:22px}.next{top:6px;animation-delay:-2s}
- .gohome i{inset:0;width:100%;height:100%;transform:none}
- .gohome i:before,.next:before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(176,224,234,.82)}
- .next:before{background:rgba(163,218,193,.86)}
- .next .ball{display:block;position:absolute;inset:0;width:100%;height:100%;animation:none;transform:none}
- .gohome .in,.next .mint-in{position:absolute;left:50%;top:41%;width:46px;height:46px;transform:translate(-50%,-50%);animation:none}
- .gohome span,.next span{bottom:13px;left:50%;transform:translateX(-50%);padding:0;border:0;background:none;color:#173D54;font-size:14px;line-height:1.3;text-shadow:0 1px 0 #fff}
- .next span{color:#174C3A}
- .gohome:hover,.next:hover,.gohome:focus-visible,.next:focus-visible{animation-play-state:paused;filter:brightness(1.08) drop-shadow(0 3px 2px rgba(12,32,54,.35))}
- .gohome:hover span,.next:hover span{background:none}
- .gohome:hover i,.next:hover svg{animation:none}
+/* 민트: 모바일처럼 방울 없이 메뉴 근처에 붙인 클로버 */
+@media(min-width:640px){
+ .next{right:max(12px,calc(50vw - 330px));top:10px;width:62px;height:68px;font-size:13px}
+ .next svg{width:58px;height:58px;margin:0 auto}
+}
+@media(min-width:1040px){
+ .next{right:max(12px,calc(50vw - 390px));top:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
